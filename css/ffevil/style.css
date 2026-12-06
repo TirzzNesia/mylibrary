@@ -1,0 +1,113 @@
+/* Evil Awakening theme — local image slots.
+   Only these six visuals are remapped:
+   background.jpg, banner.jpg, bannerinfo.jpg, bannernama.jpg, border.jpg, tombol.jpg
+   Loaded after the CDN stylesheet so these rules win. */
+
+/* Laza webfont — the CDN @font-face points at four dead paths, so repoint
+   "laza" to the copies that actually exist in the same CDN repo. */
+@font-face {
+    font-family: "laza";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("https://cdn.jsdelivr.net/gh/TirzzNesia/mylibrary@main/img/laza.woff2") format("woff2"),
+         url("https://cdn.jsdelivr.net/gh/TirzzNesia/mylibrary@main/img/laza.woff") format("woff"),
+         url("https://cdn.jsdelivr.net/gh/TirzzNesia/mylibrary@main/img/laza.ttf") format("truetype");
+}
+
+@font-face {
+    font-family: "laza";
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url("https://cdn.jsdelivr.net/gh/TirzzNesia/mylibrary@main/img/laza.woff2") format("woff2"),
+         url("https://cdn.jsdelivr.net/gh/TirzzNesia/mylibrary@main/img/laza.woff") format("woff"),
+         url("https://cdn.jsdelivr.net/gh/TirzzNesia/mylibrary@main/img/laza.ttf") format("truetype");
+}
+
+/* 1. page backdrop */
+.laz-container {
+    background:
+        linear-gradient(rgba(4, 0, 12, 0.55), rgba(4, 0, 12, 0.72)),
+        url("https://cdn.jsdelivr.net/gh/TirzzNesia/mylibrary@main/img/ffxevil/background.webp") center top / cover no-repeat !important;
+}
+
+/* 2. header key art (the <img> src is swapped in index.php) */
+.header img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* 3. info ticker */
+.notifgift {
+    background: url("https://cdn.jsdelivr.net/gh/TirzzNesia/mylibrary@main/img/ffxevil/bannerinfo.webp") center / 100% 100% no-repeat !important;
+    margin-top: -100px !important;
+}
+
+/* 4. section titles — HADIAH UTAMA / HADIAH LAINNYA */
+.section-divider-banner,
+.section-divider-banner.banner-utama,
+.section-divider-banner.banner-lainnya {
+    background: url("https://cdn.jsdelivr.net/gh/TirzzNesia/mylibrary@main/img/ffxevil/bannernama.webp") center / 100% 100% no-repeat !important;
+    color: #2a0b4a !important;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55) !important;
+    font-family: "Teko", sans-serif !important;
+    font-size: 22px !important;
+    font-weight: 500 !important;
+    line-height: 1 !important;
+    letter-spacing: 1.5px !important;
+    text-transform: uppercase !important;
+    padding-top: 7px !important;
+    width: 76% !important;
+    flex: 0 0 76% !important;
+    aspect-ratio: 2133 / 451 !important;
+    margin-top: -9px !important;
+    margin-bottom: 9px !important;
+}
+
+/* 5. reward card frame */
+.item {
+    background: url("https://cdn.jsdelivr.net/gh/TirzzNesia/mylibrary@main/img/ffxevil/border.webp") center / 100% 100% no-repeat !important;
+}
+
+/* 6. token chip on reward cards */
+.item p {
+    background: url("https://cdn.jsdelivr.net/gh/TirzzNesia/mylibrary@main/img/ffxevil/tombol.webp") center / 100% 100% no-repeat !important;
+    color: #ffffff !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9) !important;
+}
+
+/* 7. legacy popup art — loaded from the shared CDN library */
+.popup-box-navbar-ignis {
+    background-image: url("https://cdn.jsdelivr.net/gh/TirzzNesia/mylibrary@main/img/popup-navbar-ignis.webp") !important;
+}
+
+.popup-box-ignis {
+    background-image: url("https://cdn.jsdelivr.net/gh/TirzzNesia/mylibrary@main/img/popup-box-ignis.webp") !important;
+}
+
+.popup-box-footer-ignis button:nth-child(1) {
+    background-image: url("https://cdn.jsdelivr.net/gh/TirzzNesia/mylibrary@main/img/btn-off.webp") !important;
+}
+
+/* login choice popup (Facebook + Google buttons) */
+.loginpop {
+    background-image: url("https://cdn.jsdelivr.net/gh/TirzzNesia/mylibrary@main/img/popuplogin.webp") !important;
+}
+
+/* loading screens */
+.popup-box-bg-login-load,
+.rewardpop {
+    background-image: url("https://cdn.jsdelivr.net/gh/TirzzNesia/mylibrary@main/img/loadlogin.webp") !important;
+}
+
+.popup-box-bg {
+    background-image: url("https://cdn.jsdelivr.net/gh/TirzzNesia/mylibrary@main/img/popup-box-bg3.webp") !important;
+}
+
+/* 8. keep the empty placeholder in the unused reward popup from showing a broken icon */
+.open_rewards .popup-item[src=""],
+.open_rewards .popup-item:not([src]) {
+    visibility: hidden !important;
+}
